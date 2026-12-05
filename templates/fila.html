@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% set pagina = 'fila' %}
+{% block titulo %}Fila - {{ s.titulo }}{% endblock %}
+{% block tema %}tema-{{ chave }}{% endblock %}
+{% block menu %}{% include "_menu.html" %}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Fila: {{ s.titulo | lower }}</h1>
+  <p>Atendimento por prioridade e, dentro de cada prioridade, por ordem de chegada. Os médicos se revezam em sequência.</p>
+</div>
+
+<div class="medicos">
+  {% for m, qtd in carga.items() %}
+  <div class="medico"><strong>{{ m }}</strong><span>{{ qtd }} aguardando</span></div>
+  {% endfor %}
+</div>
+
+{% if espera %}
+<section class="proximo">
+  <div>
+    <p>Próximo a ser chamado</p>
+    <h2>{{ espera[0].nome }}</h2>
+    <p>{{ prioridades[espera[0].prioridade][0] }}, com {{ espera[0].medico }}</p>
+  </div>
+  <form method="post" action="{{ url_for('proximo', servico=chave) }}">
+    <button class="btn" type="submit">Chamar próximo</button>
+  </form>
+</section>
+{% endif %}
+
+<div class="botoes" style="margin:0 0 1.25rem">
+  <form method="post" action="{{ url_for('desfazer', servico=chave) }}">
+    <button class="btn sec" type="submit" {{ 'disabled' if not ultima_acao }}>Desfazer última ação</button>
+  </form>
+  <a class="btn sec" href="{{ url_for('cadastro', servico=chave) }}">Novo cadastro</a>
+</div>
+{% if ultima_acao %}<p class="dica">Última ação: {{ ultima_acao.descricao }}</p>{% endif %}
+
+{% if espera %}
+<ol class="lista">
+  {% for p in espera %}
+  <li class="item b{{ p.prioridade }}">
+    <span class="pos">{{ loop.index }}</span>
+    <div>
+      <h3>{{ p.nome }}</h3>
+      <p class="sub">
+        {% for rotulo, k in s.resumo %}{{ rotulo }}: {{ p.dados[k] }}{{ ', ' if not loop.last }}{% endfor %}
+        {% if s.resumo %}, {% endif %}chegou às {{ p.criado_em[-5:] }}
+      </p>
+      <p class="queixa">{{ p.observacao }}</p>
+    </div>
+    <div class="lado">
+      <span class="selo n{{ p.prioridade }}">{{ p.prioridade }} - {{ prioridades[p.prioridade][0] }}</span>
+      <span class="com-medico">{{ p.medico }}</span>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<div class="vazio">Ninguém aguardando. <a href="{{ url_for('cadastro', servico=chave) }}">Cadastre o primeiro paciente.</a></div>
+{% endif %}
+
+{% if historico %}
+<section class="historico">
+  <h3>Pilha de ações (da mais recente para a mais antiga)</h3>
+  <ol>{% for a in historico %}<li>{{ a.descricao }}</li>{% endfor %}</ol>
+</section>
+{% endif %}
+{% endblock %}

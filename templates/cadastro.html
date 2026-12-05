@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set pagina = 'cadastro' %}
+{% block titulo %}Cadastro - {{ s.titulo }}{% endblock %}
+{% block tema %}tema-{{ chave }}{% endblock %}
+{% block menu %}{% include "_menu.html" %}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Cadastro: {{ s.titulo | lower }}</h1>
+  <p>Preencha os dados e a queixa. O médico responsável será definido automaticamente na fila.</p>
+</div>
+<form class="painel" method="post" novalidate>
+  <div class="grade">
+    {% for c in s.campos %}
+    <div class="{{ 'largo' if c.largo }}">
+      <label for="{{ c.nome }}">{{ c.label }}</label>
+      {% if c.tipo == 'select' %}
+        <select id="{{ c.nome }}" name="{{ c.nome }}">
+          <option value="">Selecione</option>
+          {% for o in c.opcoes %}<option value="{{ o }}" {{ 'selected' if v.get(c.nome) == o }}>{{ o }}</option>{% endfor %}
+        </select>
+      {% else %}
+        <input id="{{ c.nome }}" name="{{ c.nome }}" type="{{ c.tipo }}" value="{{ v.get(c.nome, '') }}"
+               {% if c.placeholder %}placeholder="{{ c.placeholder }}"{% endif %}
+               {% if c.step %}step="{{ c.step }}"{% endif %}
+               {% if c.min is defined %}min="{{ c.min }}"{% endif %}
+               {% if c.max is defined %}max="{{ c.max }}"{% endif %}>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="linha-obs">
+    <div>
+      <label for="observacao">{{ s.label_observacao }}</label>
+      <p class="dica">{{ s.dica_observacao }}</p>
+      <textarea id="observacao" name="observacao">{{ v.get('observacao', '') }}</textarea>
+    </div>
+    <fieldset>
+      <legend>Nível de prioridade</legend>
+      <p class="dica">1 é atendido primeiro.</p>
+      <div class="prio">
+        {% for n, (nome, desc) in prioridades.items() %}
+        <label>
+          <input type="radio" name="prioridade" value="{{ n }}" {{ 'checked' if v.get('prioridade') == n|string }}>
+          <span class="opcao"><span class="num n{{ n }}">{{ n }}</span><span>{{ nome }}<small>{{ desc }}</small></span></span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="botoes">
+    <button class="btn" type="submit">Finalizar cadastro</button>
+    <a class="btn sec" href="{{ url_for('fila', servico=chave) }}">Ver fila</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Central de atendimento{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <h1>Qual atendimento você precisa?</h1>
+  <p>Escolha o serviço para cadastrar o paciente e acompanhar a fila por prioridade.</p>
+</section>
+<div class="servicos">
+  {% for chave, s in servicos.items() %}
+  <a class="servico tema-{{ chave }}" href="{{ url_for('cadastro', servico=chave) }}">
+    <h2>{{ s.titulo }}</h2>
+    <p>{{ s.descricao }}</p>
+    <span class="entrar">Abrir {{ s.titulo | lower }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+<nav aria-label="{{ s.titulo }}">
+  <a href="{{ url_for('cadastro', servico=chave) }}" class="{{ 'ativo' if pagina == 'cadastro' }}">Novo cadastro</a>
+  <a href="{{ url_for('fila', servico=chave) }}" class="{{ 'ativo' if pagina == 'fila' }}">Fila de atendimento</a>
+  <a href="{{ url_for('consulta', servico=chave) }}" class="{{ 'ativo' if pagina == 'consulta' }}">Consulta ordenada</a>
+  <a href="{{ url_for('home') }}">Trocar serviço</a>
+</nav>
