@@ -1,9 +1,8 @@
+# Integrantes: Gabriel Celestino Perez, Rian Gomes, Stephany Canuto
+
 # Central de Atendimento: Projeto Integrador (Estruturas Lineares, UMC)
 
 Sistema de cadastro com fila de atendimento por prioridade para três serviços: **consulta médica**, **odontologia** e **pets**.
-
-> Integrantes: _(preencher)_ · Docente: Prof. Leonardo Torres
-> Adapte este README ao template padronizado fornecido pelo professor.
 
 ## Como executar (VS Code)
 
