@@ -1,4 +1,3 @@
-"""Persistência em SQLite. Nenhuma consulta usa ORDER BY: a ordenação é feita na aplicação."""
 import json
 import sqlite3
 from contextlib import closing

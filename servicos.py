@@ -1,5 +1,3 @@
-"""Configuração dos três serviços: campos específicos, médicos e identidade visual."""
-
 PRIORIDADES = {
     1: ("Emergência", "Risco imediato, atender agora"),
     2: ("Urgente", "Quadro agudo, atender em breve"),

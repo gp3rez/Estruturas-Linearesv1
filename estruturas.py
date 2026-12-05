@@ -1,13 +1,3 @@
-"""
-Estruturas lineares implementadas "na mão" (listas encadeadas), sem usar
-list/deque do Python como estrutura de controle.
-
-- Fila (FIFO): regra de atendimento dentro de cada nível de prioridade.
-- FilaDePrioridade: 4 filas FIFO, uma por nível de prioridade (1 a 4).
-- Pilha (LIFO): histórico de ações para o recurso "Desfazer".
-"""
-
-
 class No:
     def __init__(self, dado):
         self.dado = dado

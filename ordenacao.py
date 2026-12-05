@@ -1,13 +1,3 @@
-"""
-Merge Sort implementado manualmente (estável).
-Não usa sorted(), list.sort() nem ORDER BY.
-
-Complexidade de tempo: O(n log n) em todos os casos.
-Complexidade de espaço: O(n) (listas auxiliares na intercalação).
-Estável: itens com a mesma chave mantêm a ordem original (ordem de chegada).
-"""
-
-
 def merge_sort(itens, chave=lambda x: x):
     if len(itens) <= 1:
         return list(itens)
